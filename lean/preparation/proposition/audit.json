@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "恰好等于二分之一时不触发要求。大于或等于一的指数仍属于原命题。",
+      "clause": "exponent",
+      "conclusion": "每个满足前提的指数都触发其各自的充分大素数与同一区间逆元断言。",
+      "definitions": "常数二分之一和 c 均按实数解释。Lean 的严格小于把二分之一放在 c 的左边。",
+      "dependencies": "目标借 Mathlib 的实数结构解释除法和次序，用正底数实数幂解释区间长度。",
+      "hypotheses": "原书用严格大于二分之一作前提。中文和英文均保留严格不等式。",
+      "nonvacuity": "例如三分之二满足前提，却位于已核对逐区间估计的指数范围之外。",
+      "quantifiers": "外层全称量词遍历全部实数指数 c。选择素数阈值发生在固定该指数之后。",
+      "scope_and_credit": "此量词来自 Erdős 与 Graham 的原问。Heilbronn 的阈值附近成果与严格大于四分之三的估计是部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "条件使用包含性的阈值。若写成 p 严格大于某个阈值，可移动自然数阈值而保持充分大含义。",
+      "clause": "prime-threshold",
+      "conclusion": "固定阈值后，任一达到该阈值的素数都进入对全部起点的存在性断言。",
+      "definitions": "N 对应双语题面中的 P₀(c)。通常的充分大条件可以写为自然数 p 至少为自然数 N。",
+      "dependencies": "自然数次序和 Nat.Prime 同时限制 p。自然数阈值无需引用筛法、素数密度或其他额外假设。",
+      "hypotheses": "p 必须同时满足 N ≤ p 与 Nat.Prime p。非素数无需满足区间存在性。",
+      "nonvacuity": "任何自然数阈值之上都有素数。否证要求任意高阈值之上仍有失败素数和相应坏起点。",
+      "quantifiers": "自然数 N 在 c 之后、p 与 u 之前选定。同一个 N 必须服务于这个 c 的所有大素数和起点。",
+      "scope_and_credit": "充分大的每个素数来自原书。Koukoulopoulos 的结论只控制几乎所有素数，量词无法替代这里的全称。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点可以是零。同余平移后的整数起点也受到量词约束。向上取整为原起点时，内嵌开区间仍排除该端点。",
+      "clause": "starts",
+      "conclusion": "每个起点各自拥有一对见证，见证可同时依赖指数、素数和起点。",
+      "definitions": "u 是区间左端。整数起点可同区间见证加上足够大的 p 的整数倍后应用自然数版本。",
+      "dependencies": "共同平移保持开区间的严格顺序。平移量为 p 的整数倍时，乘积模 p 不变。",
+      "hypotheses": "冻结题面用非负整数起点。对任意实数起点可在较小指数 d 下向上取整并放入子区间，所需阈值不随起点变化。",
+      "nonvacuity": "一个起点的现成逆元对无法验证其他起点。例如果唯一候选为二且模数为二，该起点就没有见证。",
+      "quantifiers": "在固定 c、N 与满足前提的 p 后，先全称选择 u，再为该 u 选择存在性见证。",
+      "scope_and_credit": "Erdős Problems 445 明写任意非负起点 n。Browning 与 Haynes 的族成员存在性比逐个指定起点的要求弱。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "左端恒为整数且排除。右端碰巧也是整数时仍排除。右端为非整数时直接按严格实数次序比较。",
+      "clause": "open-interval",
+      "conclusion": "a 与 b 都严格夹在 u 与 u 加 p 的 c 次幂之间，所在的是同一个开区间。",
+      "definitions": "右端用 Real.rpow (p : ℝ) c 加上 u 的实数值。整数左界与原开区间的实数顺序一致。",
+      "dependencies": "自然数到实数的强制转换保序。通过这一转换，左右两组约束都能与原题的整数点定义逐项比对。",
+      "hypotheses": "素性使 p 大于一，实数幂的底数为正。a、b 为自然数，严格大于非负 u。",
+      "nonvacuity": "例如 p 等于五、c 等于一、u 等于一时，二与三均在开区间一至六内，且乘积为六。",
+      "quantifiers": "同一个 u 的后面存在两名见证。对 a 和 b 的四项严格不等式同时成立。",
+      "scope_and_credit": "两个严格端点来自原书的圆括号。Shparlinski 的计数可用于严格内含的连续整数块，因而处理开区间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若任一见证模 p 为零，则乘积余数为零，故无法见证模 p 同余于一。",
+      "clause": "congruence",
+      "conclusion": "乘积的剩余类为一，所以两个整数各自给出模该素数的非零互逆剩余类。",
+      "definitions": "Nat.ModEq p (a * b) 1 表示 a 乘 b 的模 p 余数与一的模 p 余数相等。",
+      "dependencies": "同余由 Mathlib 的 Nat.ModEq 表示。冻结目标直接规定乘积余数，所需对象均由同一命题绑定。",
+      "hypotheses": "p 是素数且至少为二。自然数乘法后的模同余与原题的整数同余一致。",
+      "nonvacuity": "区间内有两个整数本身还不够。模五时二乘三的余数为一，而二乘二的余数为四。",
+      "quantifiers": "模数 p 由外层统一选择。同一个存在性量词下的 a 与 b 同时满足区间条件和这一同余。",
+      "scope_and_credit": "原书固定乘积剩余类一。文献中其他剩余类或对剩余类取平均的估计需要额外推理才可用于原问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇素数模下，自逆剩余类是正一与负一。模二时两类合一，充分大素数的阈值可以排除模二。",
+      "clause": "witness-equality",
+      "conclusion": "允许使用自逆元，但自逆元和其他见证一样须严格位于给定开区间内。",
+      "definitions": "当 a 等于 b 时，同余成为 a 的平方模 p 为一，这正是自逆的条件。",
+      "dependencies": "平方等于一的剩余类至多两个，因为素数模是域且平方减一能分解为两个一次因子。",
+      "hypotheses": "原书首句没有显式互异条件。冻结双语假设写明允许相等，Lean 公式无互异约束。",
+      "nonvacuity": "例如模五、指数等于一、起点等于二时，四在区间内，且四的平方模五为一。相等并不免除任何区间或同余条件。",
+      "quantifiers": "两个见证是分别绑定的存在变量，合取条件允许同一个整数同时赋给两者。",
+      "scope_and_credit": "原书未加互异条件。即按互异读法，取略小指数并在长度小于 p 的原区间内窗口放三个互不相交的子区间即可避开至多两个自逆点。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbc0a4810970f94e16768bf8ede9d295972e543e584f1b6f086f6aa95f9a66a6",
+  "repository": "lean4human/L4H-20261213-093703-BD88-PrimeModularInversesInShortIntervals",
+  "reviewer_operation": "site-review--ZUXgWK1fBapo9rmopE-oLO9E27_BLgO2Ds1nUmr61w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "我直接核读了固定扫描的印刷页 89 首段及印刷页 116 的 Heilbronn 书目项。原书问每个实数指数严格大于二分之一时，对充分大素数和任意区间起点，能否在同一开区间找到乘积模素数为一的两个整数。下一段的约数密度问题是另一题。起点在原句未注明类型。整数起点通过模素数平移处理。若起点为任意实数，给定 c 后选二分之一与 c 之间的 d，对充分大 p 有 p 的 c 次幂与 d 次幂之差至少为一。从起点的向上取整处放入长度为 p 的 d 次幂的开区间，所得见证仍落在原区间，增加的阈值和实数起点无关。若将原文的两个整数理解为必须互异，可选 d 同时严格小于一，并在长度小于 p、且位于原区间的窗口内放入三个互不相交的整数起点子区间。窗口中至多有两个自逆整数，至少一个子区间没有自逆整数。子区间长度与间隔的总和最终小于原区间长度及 p。因此完整全称命题也涵盖该读法。证明目标给出是。否证需要某个固定指数上任意大的素数有坏起点。已查引文提供部分范围或另组量词下的结果，未见覆盖这个完整命题的证明或否证。",
+  "source_digest": "dc30ba4fd6a2170b3d3a7dadd7e8820294ed75fb33dbdce9686d0525698e7d0e",
+  "target_id": "proposition"
+}
