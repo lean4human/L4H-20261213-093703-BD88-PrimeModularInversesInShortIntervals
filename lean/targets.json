@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7e0e647da79e1063e2358b38a818053f416daf4124bd495c2223397900b5a964",
-      "source": {
-        "revision": "da257eb6114a681e109a0d445ccea8d229cd9cfd",
-        "path": "README.md",
-        "sha256": "dc30ba4fd6a2170b3d3a7dadd7e8820294ed75fb33dbdce9686d0525698e7d0e",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős and Graham (1980), Section 9, printed page 89, opening question.",
-        "prior_credit": "Erdős and Graham report an unpublished result of Hans Heilbronn for exponents sufficiently close to one. The Kloosterman-sum argument of D. R. Heath-Brown and the shifted-interval count of Igor E. Shparlinski establish the range strictly above three quarters."
-      },
       "reading": {
         "en": {
           "statement": "For every real exponent $c>1/2$, does there exist a threshold $P_0(c)$ such that, for every prime $p\\ge P_0(c)$ and every nonnegative integer $u$, the open interval $(u,u+p^c)$ contains integers $a$ and $b$ with $ab\\equiv 1\\pmod p$?",
@@ -36,7 +23,44 @@
           "title": "Erdős 第 445 题：同一短区间内的模逆元对",
           "value": "形式化明确素数阈值对全部区间起点统一适用，使原问的肯定结论和反例都可核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "c 等于二分之一在原问范围之外。p 等于 N 时若为素数即纳入要求。区间两端都排除。自然数阈值足以表达充分大，也可提高到至少二。",
+        "correspondence": {
+          "conclusion": "存在两个自然数 a、b，各自满足同一开区间的左右严格不等式，且它们的乘积与一模 p 同余。允许 a、b 相等。",
+          "correspondence": "冻结双语题面、同版管理回读与目标的量词及关系符一致。原句省略 u 的类型。整数平移和略小指数下的内嵌开区间使完整全称命题涵盖任意整数及实数起点的读法。",
+          "definitions": "p 为自然数素数。Real.rpow 对正底数给出实数幂。Nat.ModEq p 比较两个自然数除以 p 的余数。",
+          "hypotheses": "对每个大于二分之一的实数 c，先选自然数阈值 N，再对每个至少为 N 的素数 p 和每个非负整数 u 作断言。",
+          "reviewer": "site-review--ZUXgWK1fBapo9rmopE-oLO9E27_BLgO2Ds1nUmr61w",
+          "scope": "目标保留原问的完整指数范围。已核对的统一文献估计覆盖 c 严格大于四分之三。要否证目标，须有一个固定 c 大于二分之一，使任意阈值之上都存在素数及一个无逆元对的区间。",
+          "source_statement": "原问见 Erdős 与 Graham 1980 年专著第 9 节印刷页 89 首段首句，固定 PDF 第 85 页。紧接的一句记载 Heilbronn 的部分结果。同页下一段转向约数密度及间隔，是独立问题。"
+        },
+        "dependencies": "目标仅导入 Mathlib 并定义闭合命题。Nat.Prime、Real.rpow 与 Nat.ModEq 是所用数学定义。站内准入与解答仍分别以题仓正式 CI 和对应回执验收。",
+        "domains": "指数为实数。阈值、素数、起点及两个见证为自然数。非负区间起点和严格左界使其中的整数见证本身为正。将开区间和见证同加或同减 p 的整数倍保留同余。",
+        "evidence": {
+          "audit_sha256": "811f6541773facf6cd31b868517242b3be6b04f897843942d9a895b5d684850b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbc0a4810970f94e16768bf8ede9d295972e543e584f1b6f086f6aa95f9a66a6"
+        },
+        "nonvacuity": "素数无上界。固定指数后，无论选多大的阈值，仍有素数必须验证。起点包括零与所有平移，原问的全称要求不能由一个成功区间满足。",
+        "preparer": "site-publication-da257eb6114a681e109a0d445ccea8d229cd9cfd",
+        "reviewer": "site-review--ZUXgWK1fBapo9rmopE-oLO9E27_BLgO2Ds1nUmr61w",
+        "source_sha256": "dc30ba4fd6a2170b3d3a7dadd7e8820294ed75fb33dbdce9686d0525698e7d0e",
+        "target_digest": "7e0e647da79e1063e2358b38a818053f416daf4124bd495c2223397900b5a964"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed page 89, opening question.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham report an unpublished result of Hans Heilbronn for exponents sufficiently close to one. The Kloosterman-sum argument of D. R. Heath-Brown and the shifted-interval count of Igor E. Shparlinski establish the range strictly above three quarters.",
+        "revision": "da257eb6114a681e109a0d445ccea8d229cd9cfd",
+        "sha256": "dc30ba4fd6a2170b3d3a7dadd7e8820294ed75fb33dbdce9686d0525698e7d0e"
+      },
+      "state": "ready",
+      "target_digest": "7e0e647da79e1063e2358b38a818053f416daf4124bd495c2223397900b5a964"
     }
   }
 }
